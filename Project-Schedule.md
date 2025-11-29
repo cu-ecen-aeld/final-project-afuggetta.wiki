@@ -1,0 +1,85 @@
+# Project Schedule
+
+Team Members
+
+- Andrea Fuggetta
+
+GitHub Projects Board
+
+TBD
+
+## Sprint breakdown
+
+<table>
+ <tr>
+   <th>Sprint</th>
+   <th>Dates</th>
+   <th>Goals</th>
+ </tr>
+ <tr>
+   <td>Sprint 1</td>
+   <td>Day 1–3</td>
+   <td>Buildroot setup, external tree, Pi boots, wiki pages, issues created</td>
+ </tr>
+ <tr>
+   <td>Sprint 2</td>
+   <td>Day 4-7</td>
+   <td>Kernel module /dev/envchar, sensor daemon, TCP server extensions</td>
+ </tr>
+ <tr>
+   <td>Sprint 3</td>
+   <td>Day 8–10</td>
+   <td>Web UI, auto-control logic, testing, documentation, polish</td>
+ </tr>
+</table>
+
+## Sprint 1
+
+**Issue #1** – Create Project Overview and Schedule Wiki Pages
+
+DoD:
+
+- Project Overview page created using template provided
+- Includes: goals, diagram, build system, hardware, open-source usage, previous assignments, course content, new content, repo layout, team roles
+- Schedule page created & linked
+- Pages are publicly visible and linked from README.md
+- Screenshot of wiki included in repository or issue
+
+**Issue #2** – Set Up Buildroot External Tree for Raspberry Pi 5
+
+DoD:
+
+- Buildroot cloned or added as submodule
+- br-external/ tree created with at least:
+- configs/raspberrypi5_defconfig (or closest Pi supported)
+- external.mk
+- Config.in
+- make raspberrypi5_defconfig followed by make completes without errors
+- Resulting SD card image is created in output/images/
+- External tree documented in wiki
+
+**Issue #3** – Boot Baseline Image on Raspberry Pi 5
+
+**Dependent on Issue #2**
+
+DoD:
+
+- Image flashed to SD card
+- Pi 5 boots into a minimal Buildroot shell
+- Networking tested (Ethernet or Wi-Fi)
+- Boot process documented in wiki
+- Photos or logs included
+
+**Issue #4** – Create GitHub Projects Kanban Board
+
+DoD:
+
+- Public GitHub repo created under personal account
+- GitHub Projects board created
+- Columns:
+   - Todo
+   - In Progress
+   - Review
+   - Done
+- All Sprint 1 issues added as cards
+- Board linked in Schedule page
