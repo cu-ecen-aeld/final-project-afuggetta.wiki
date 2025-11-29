@@ -146,4 +146,5 @@ Solo Project: Andrea Fuggetta responsible for all components:
 - Integration & testing
 
 ## Schedule Page
-TBD: Include link to shared schedule wiki page below.
+
+Go to the [Schedule page](https://github.com/cu-ecen-aeld/final-project-afuggetta/wiki/Project-Schedule)
