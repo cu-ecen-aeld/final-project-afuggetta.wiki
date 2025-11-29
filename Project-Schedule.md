@@ -35,7 +35,7 @@ TBD
 
 ## Sprint 1
 
-### **Issue #1** – Create Project Overview and Schedule Wiki Pages
+### **Issue #1** – Create Project Overview and Schedule Wiki Pages - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/1)
 
 DoD:
 
