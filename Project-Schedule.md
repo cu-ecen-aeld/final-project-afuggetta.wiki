@@ -45,7 +45,7 @@ DoD:
 - Pages are publicly visible and linked from README.md
 - Screenshot of wiki included in repository or issue
 
-### **Issue #2** – Set Up Buildroot External Tree for Raspberry Pi 5
+### **Issue #2** – Set Up Buildroot External Tree for Raspberry Pi 5 - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/4)
 
 DoD:
 
@@ -58,7 +58,7 @@ DoD:
 - Resulting SD card image is created in output/images/
 - External tree documented in wiki
 
-### **Issue #3** – Boot Baseline Image on Raspberry Pi 5
+### **Issue #3** – Boot Baseline Image on Raspberry Pi 5 - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/2)
 
 **Dependent on Issue #2**
 
@@ -70,7 +70,7 @@ DoD:
 - Boot process documented in wiki
 - Photos or logs included
 
-### **Issue #4** – Create GitHub Projects Kanban Board
+### **Issue #4** – Create GitHub Projects Kanban Board - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/3)
 
 DoD:
 
