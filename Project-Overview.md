@@ -1,4 +1,5 @@
-# Project Overview — Raspberry Pi 5 Smart Environment & Presence Monitor
+# Project Overview
+## Raspberry Pi 5 Smart Environment & Presence Monitor
 
 ## Project Goals & Motivation
 
