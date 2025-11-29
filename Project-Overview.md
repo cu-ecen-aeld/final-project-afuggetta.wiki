@@ -147,5 +147,5 @@ Solo Project: Andrea Fuggetta responsible for all components:
 
 ## Schedule Page
 
-Go to the [Schedule page](https://github.com/cu-ecen-aeld/final-project-afuggetta/wiki/Project-Schedule)
-Go to the project and look at assignments and progress [here](https://github.com/users/afuggetta/projects/2/views/1)
+- Go to the [Schedule page](https://github.com/cu-ecen-aeld/final-project-afuggetta/wiki/Project-Schedule)
+- Go to the project and look at assignments and progress [here](https://github.com/users/afuggetta/projects/2/views/1)
