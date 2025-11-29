@@ -4,9 +4,7 @@ Team Members
 
 - Andrea Fuggetta
 
-GitHub Projects Board
-
-TBD
+[GitHub Projects Board](https://github.com/users/afuggetta/projects/2/views/1)
 
 ## Sprint breakdown
 
