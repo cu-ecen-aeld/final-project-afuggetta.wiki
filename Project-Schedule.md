@@ -45,30 +45,30 @@ DoD:
 - [x] Pages are publicly visible and linked from README.md
 - [x] Screenshot of wiki included in repository or issue
 
-### **Issue #2** – Set Up Buildroot External Tree for Raspberry Pi 5 - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/4)
+### **Issue #2** – Set Up Buildroot External Tree for Raspberry Pi 5 - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/4) [COMPLETE]
 
 DoD:
 
-- Buildroot cloned or added as submodule
-- br-external/ tree created with at least:
-- configs/raspberrypi5_defconfig (or closest Pi supported)
-- external.mk
-- Config.in
-- make raspberrypi5_defconfig followed by make completes without errors
-- Resulting SD card image is created in output/images/
-- External tree documented in wiki
+- [x] Buildroot cloned or added as submodule
+- [x] br-external/ tree created with at least:
+- [x] configs/raspberrypi5_defconfig (or closest Pi supported)
+- [x] external.mk
+- [x] Config.in
+- [x] make raspberrypi5_defconfig followed by make completes without errors
+- [x] Resulting SD card image is created in output/images/
+- [x] External tree documented in wiki
 
-### **Issue #3** – Boot Baseline Image on Raspberry Pi 5 - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/2)
+### **Issue #3** – Boot Baseline Image on Raspberry Pi 5 - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/2) [COMPLETE]
 
 **Dependent on Issue #2**
 
 DoD:
 
-- Image flashed to SD card
-- Pi 5 boots into a minimal Buildroot shell
-- Networking tested (Ethernet or Wi-Fi)
-- Boot process documented in wiki
-- Photos or logs included
+- [x] Image flashed to SD card
+- [x] Pi 5 boots into a minimal Buildroot shell
+- [x] Networking tested (Ethernet or Wi-Fi)
+- [x] Boot process documented in wiki
+- [x] Photos or logs included
 
 ### **Issue #4** – Create GitHub Projects Kanban Board - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/3) [COMPLETE]
 
