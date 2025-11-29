@@ -35,7 +35,7 @@ TBD
 
 ## Sprint 1
 
-### **Issue #1** – Create Project Overview and Schedule Wiki Pages - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/1)
+### **Issue #1** – Create Project Overview and Schedule Wiki Pages - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/1) [COMPLETE]
 
 DoD:
 
@@ -70,7 +70,7 @@ DoD:
 - Boot process documented in wiki
 - Photos or logs included
 
-### **Issue #4** – Create GitHub Projects Kanban Board - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/3)
+### **Issue #4** – Create GitHub Projects Kanban Board - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/3) [COMPLETE]
 
 DoD:
 
