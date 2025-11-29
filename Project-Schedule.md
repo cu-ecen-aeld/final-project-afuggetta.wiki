@@ -39,11 +39,11 @@ TBD
 
 DoD:
 
-- Project Overview page created using template provided
-- Includes: goals, diagram, build system, hardware, open-source usage, previous assignments, course content, new content, repo layout, team roles
-- Schedule page created & linked
-- Pages are publicly visible and linked from README.md
-- Screenshot of wiki included in repository or issue
+- [x] Project Overview page created using template provided
+- [x] Includes: goals, diagram, build system, hardware, open-source usage, previous assignments, course content, new content, repo layout, team roles
+- [x] Schedule page created & linked
+- [x] Pages are publicly visible and linked from README.md
+- [x] Screenshot of wiki included in repository or issue
 
 ### **Issue #2** – Set Up Buildroot External Tree for Raspberry Pi 5 - [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/4)
 
@@ -74,12 +74,10 @@ DoD:
 
 DoD:
 
-- Public GitHub repo created under personal account
-- GitHub Projects board created
-- Columns:
-   - Todo
-   - In Progress
-   - Review
-   - Done
-- All Sprint 1 issues added as cards
-- Board linked in Schedule page
+- [x] Public GitHub repo created under personal account
+- [x] GitHub Projects board created
+- [x] Columns:
+   - "Defaults'
+   - Sprint
+- [x] All Sprint 1 issues added
+- [x] Board linked in Schedule page
