@@ -91,7 +91,7 @@ I attached pictured as well to the Sprint 1 issues.
 
 ## Sprint 2
 
-### Implement envchar kernel module skeleton [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/5)
+### Implement envchar kernel module skeleton [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/5) [COMPLETE]
 DoD
 
 - envchar.c created inside project_base/package/envchar/
@@ -104,7 +104,7 @@ DoD
 - Compiles successfully when run using kernel headers outside Buildroot: `make -C /lib/modules/$(uname -r)/build M=$PWD modules`
 - Code reviewed & committed
 
-### Add Buildroot package for envchar module [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/6)
+### Add Buildroot package for envchar module [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/6) [COMPLETE]
 DoD
 
 - envchar.mk created with:
@@ -123,7 +123,7 @@ External options  --->
 ```
 - After enabling it, the Buildroot system builds without error
 
-### Rebuild image with envchar and verify loading on Pi [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/7)
+### Rebuild image with envchar and verify loading on Pi [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/7) [COMPLETE]
 DoD
 
 - Buildroot image rebuilt with envchar enabled: `make -j$(nproc)`
@@ -142,7 +142,7 @@ cat /dev/envchar
    - picture/screenshot
    - console logs
 
-### Design sensor record format for /dev/envchar [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/8)
+### Design sensor record format for /dev/envchar [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/8) [COMPLETE]
 DoD
 
 - Defined struct for sensor records documented in the issue, most likely something like the below:
@@ -161,7 +161,7 @@ struct env_record {
    - max record count or circular behavior
 - Update the Project Overview page
 
-### Implement minimal sensor_daemon C application [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/9)
+### Implement minimal sensor_daemon C application [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/9) [COMPLETE]
 DoD
 
 - sensor_daemon.c created in project_base/package/sensor_daemon/
@@ -172,7 +172,7 @@ DoD
    - write formatted string or binary record to /dev/envchar
    - clean shutdown via SIGINT/SIGTERM
 
-### Create Buildroot package for sensor_daemon [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/10)
+### Create Buildroot package for sensor_daemon [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/10) [COMPLETE]
 DoD
 
 - sensor_daemon.mk created with:
@@ -188,7 +188,7 @@ config BR2_PACKAGE_SENSOR_DAEMON
 - Buildroot builds it successfully
 - Binary appears in target rootfs
 
-### Integrate sensor_daemon into init system & autostart [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/11)
+### Integrate sensor_daemon into init system & autostart [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/11) [COMPLETE]
 DoD
 
 - Startup script added at: `project_base/package/sensor_daemon/S41sensor_daemon`
@@ -200,7 +200,7 @@ DoD
 - Daemon automatically starts on boot
 - Evidence provided in issue comments
 
-### Extend aesdsocket protocol definition for Sprint 3 (next sprint) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/12)
+### Extend aesdsocket protocol definition for Sprint 3 (next sprint) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/12) [COMPLETE]
 DoD
 
 - Document the new commands the server will support:
@@ -216,7 +216,7 @@ SET OUTPUT OFF
 - Define threading model (one thread per connection, or command queue)
 - Add this protocol specification to a wiki page
 
-### Update Buildroot defconfig [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/13)
+### Update Buildroot defconfig [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/13) [COMPLETE]
 DoD
 
 - After all Sprint 2 packages are enabled in Buildroot with `make menuconfig`, enable:
@@ -226,7 +226,7 @@ DoD
 - Export defconfig: `make savedefconfig BR2_DEFCONFIG=../project_base/configs/raspberrypi5_defconfig`
 - Commit updated defconfig to your external tree
 
-### Update Schedule & GitHub Project Board [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/14)
+### Update Schedule & GitHub Project Board [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/14) [COMPLETE]
 DoD
 
 - Update issues accordingly (To Do → In Progress → Done)
@@ -236,3 +236,11 @@ DoD
    - updated statuses
 - Ensure project board matches actual progress
 - Confirm sprint timeline is still accurate
+
+### Updates after Sprint 2 completed
+Sprint 2 focused on bringing up the Raspberry Pi 5 hardware using Buildroot, integrating a custom kernel module (envchar), implementing a user-space daemon (sensor_daemon), and preparing the extended command protocol for Sprint 3’s full server implementation.
+Major accomplishments in this sprint include full end-to-end data flow from the kernel driver → user-space daemon → device node, along with reproducible Buildroot images. Please follow the issues' links for more details. Some screenshots below.
+<img width="1344" height="621" alt="image" src="https://github.com/user-attachments/assets/f6fcfc59-4220-4a98-9684-b304d3ce5fad" />
+
+<img width="719" height="928" alt="image" src="https://github.com/user-attachments/assets/76a49889-9ffd-40f4-be49-69b26c039c85" />
+
