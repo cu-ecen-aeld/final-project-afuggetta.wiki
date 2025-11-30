@@ -80,7 +80,7 @@ DoD:
 - [x] All Sprint 1 issues added
 - [x] Board linked in Schedule page
 
-## Updates after Sprint 1 completed
+### Updates after Sprint 1 completed
 I have created all the Github repos, schedule, installed and compiled Buildroot with base_externals set up as well. Additionally, I have configured and booted a new Raspberry Pi5.
 
 <img width="800" height="550" alt="image" src="https://github.com/user-attachments/assets/dc7871f2-410e-4e52-aef4-1a8102e85d74" />
