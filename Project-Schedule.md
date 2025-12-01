@@ -244,3 +244,84 @@ Major accomplishments in this sprint include full end-to-end data flow from the 
 
 <img width="719" height="928" alt="image" src="https://github.com/user-attachments/assets/76a49889-9ffd-40f4-be49-69b26c039c85" />
 
+## Sprint 3
+
+### Implement aesdsocket command parser [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/15)
+Implement a line-oriented parser for the extended command protocol defined in Sprint 2. The parser must extract commands, validate syntax, and convert each client request into a structured internal representation.
+DoD
+- A standalone parse_command() function implemented and unit-testable.
+- Extracts command name, arguments, mode/output states.
+- Fully validates numeric arguments (e.g., N > 0).
+- Integrated into per-connection worker threads.
+- Robust against partial reads, trailing whitespace, and extraneous characters.
+- Documented in wiki under Sprint 3 – Command Parsing Model.
+
+### Implement aesdsocket command parser [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/16)
+DoD
+- Correct file reading logic from /dev/envchar.
+- Supports arbitrary N (up to available records).
+- Handles large buffer sizes safely (line-by-line recommended).
+- Thread-safe: multiple clients can issue GET commands concurrently.
+- Passed manual tests with real sensor_daemon output.
+
+### Implement MODE commands (GET MODE, SET MODE AUTO, SET MODE MANUAL) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/17)
+DoD
+- Shared global state struct created.
+- pthread_mutex_t used for synchronization.
+- GET/SET mode commands update or query internal state.
+- Invalid transitions correctly rejected.
+- Added documentation for mode behavior.
+
+### Implement MANUAL output controls (SET OUTPUT ON/OFF) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/18)
+DoD
+- Output state (ON|OFF) stored in shared server state.
+- Protected by mutex.
+- Commands update state only in MANUAL mode.
+- Appropriate error returned otherwise.
+- Documented in wiki.
+
+### Implement threading model (one thread per client) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/19)
+DoD
+- Working multi-threaded server.
+- No memory leaks (tested with Valgrind on x86).
+- Clean termination on signal.
+- Multiple simultaneous clients behave correctly.
+
+### Add connection logging [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/20)
+DoD
+- Logging prints to stdout or syslog.
+- Includes client IPv4/IPv6 address.
+- Appears once per connect/disconnect.
+- No duplicate entries.
+
+### Create Buildroot package for aesdsocket [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/21)
+DoD
+- package/aesdsocket/aesdsocket.c added.
+- aesdsocket.mk created with proper build/install rules.
+- Config.in entry added and included in external Config.in.
+- Package selectable under Buildroot menu.
+- Builds into rootfs under /usr/bin/aesdsocket.
+
+### Integrate aesdsocket into init system (autostart) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/22)
+DoD
+- Script added to overlay: /etc/init.d/S50aesdsocket.
+- Starts aesdsocket in background mode.
+- Stops successfully during shutdown.
+- Verified via reboot test.
+- Server accessible on port 9000 automatically.
+
+### Perform full end-to-end system validation [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/23)
+DoD
+- All tests recorded in wiki.
+- Sample client session included.
+- Any discovered bugs fixed or documented.
+
+### Update Sprint 3 documentation & wiki [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/24)
+DoD
+- Updated architecture diagram:
+- sensor_daemon → /dev/envchar → aesdsocket → TCP client
+- Add threading model diagram
+- Add protocol command table
+- Add example client interactions
+- Update build instructions
+- Add Sprint 3 summary
