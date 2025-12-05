@@ -4,6 +4,7 @@ This page provides an overview of Andrea Fuggetta's contribution to the AESD Fin
 
 ## Video Outline
 
+### VIDEO [LINK](https://drive.google.com/file/d/1xRhtpD5lyKv-yersAUm4MV2UJ87TyLOT/view?usp=drive_link)
 ### 1. Buildroot Setup
 - Toolchain configuration  
 - Adding custom packages  
