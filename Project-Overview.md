@@ -8,43 +8,54 @@ The system logs timestamped sensor readings into a custom kernel char device and
 
 - A multithreaded userspace sensor daemon
 - A network server extending the aesdsocket assignment
-- A lightweight web UI served from the Pi
 
 The Pi can control an output device (virtual LED or GPIO-connected LED/relay) using two modes:
 - Auto Mode: Output toggles automatically when presence is detected
-- Manual Mode: User toggles output via socket commands or the web UI
+- Manual Mode: User toggles output via socket commands
 
-The project demonstrates integration of Buildroot, kernel modules, char devices, multithreaded daemons, signals, networking, and simple web interfaces. It extends and unifies concepts from multiple course assignments.
+The project demonstrates integration of Buildroot, kernel modules, char devices, multithreaded daemons, signals, networking. It extends and unifies concepts from multiple course assignments.
 
 ## Architecture diagram
 
-```
-              +---------------------------------------------+
-              |               Raspberry Pi 5                |
-              |---------------------------------------------|
-              |                                             |
-              |  +------------------+    +---------------+  |
-              |  | Sensor Daemon    |    | TCP Server    |  |
-              |  | (userspace C)    |    | aesdsocket++  |  |
-              |  +--------+---------+    +-------+-------+  |
-              |           |                       |         |
-              |    writes |                reads/writes     |
-              |           v                       |         |
-              |   +---------------------+   +-----v-------+ |
-              |   | /dev/envchar        |   | Web UI      | |
-              |   | (kernel module w/   |   | (CGI/HTTP)  | |
-              |   | circular buffer)    |   +-------------+ |
-              |   +---------------------+                   |
-              |                 |                           |
-              +-----------------+---------------------------+
-                                |
-                    I2C/GPIO    |
-        +-----------------------+---------------------------+
+```mermaid
+flowchart TD
 
-   +-----------+                                  +----------------+
-   | Proximity |  --> PIR or HC-SR04              | LED / Relay   |
-   |  Sensor   |      detects presence            | GPIO Output   |
-   +-----------+                                  +----------------+
+    subgraph CLIENT["Development Machine (TCP Client)"]
+        C1["nc / custom TCP client<br/>Sends text commands"]
+    end
+
+    subgraph PI["Raspberry Pi 5 (Buildroot)"]
+        subgraph S["aesdsocket Server"]
+            S1["Listens on TCP port 9000"]
+            S2["Parses commands:<br/>GET MODE / SET MODE<br/>SET OUTPUT<br/>GET LAST N"]
+            S3["Shared state:<br/>mode (AUTO/MANUAL)<br/>output (ON/OFF)"]
+            S4["Reads from /dev/envchar<br/>for GET LAST N"]
+        end
+
+        subgraph D["sensor_daemon"]
+            D1["Simulated presence signal<br/>(toggles 0/1)"]
+            D2["Generates timestamp + seq"]
+            D3["Appends lines to /dev/envchar"]
+        end
+
+        subgraph K["envchar Kernel Module"]
+            K1["Character device driver"]
+            K2["Device node: /dev/envchar"]
+            K3["Stores log data in kernel buffer"]
+        end
+
+        OS["Buildroot Linux<br/>Dropbear SSH, rootfs_overlay"]
+    end
+
+    C1 -->|"TCP port 9000"| S1
+    S4 -->|"read() lines"| K2
+    D3 -->|"write() lines"| K2
+    D3 --> D1
+    D3 --> D2
+
+    K2 --> K3
+    PI --> OS
+
 ```
 
 ## Target Build System
@@ -55,7 +66,6 @@ This project uses a Buildroot external tree to build the entire Raspberry Pi 5 L
 - The envchar kernel module
 - Userspace sensor daemon
 - Enhanced aesdsocket server
-- Minimal packaged web interface
 
 The external tree installs custom init scripts and packages and ensures the entire project can be built reproducibly using:
 ```
@@ -65,19 +75,13 @@ make
 
 ## Hardware Platform
 - Raspberry Pi 5 (16 GB)
-- Proximity sensor (PIR or HC-SR04 ultrasonic)
-- Optional temperature/humidity sensor (BME280) — not required
-- Optional LED or relay module (for output control)
-
-If using sensors outside the official Buildroot support, device-tree overlays or simple GPIO/I2C drivers will be used (links will be added as needed).
+- Proximity sensor (HC-SR04 ultrasonic)
 
 ## Open Source Projects Used
 
 - Buildroot — build system for rootfs, kernel, bootloader
 - Linux Kernel GPIO & I2C frameworks
-- busybox httpd or lighttpd for serving the web UI
 - Standard Raspberry Pi firmware
-- Optional: bme280 kernel driver if sensor used
 
 ## Previously Discussed Content
 The project incorporates:
@@ -88,13 +92,11 @@ The project incorporates:
 - Signals & graceful termination
 - Network socket programming
 - Buildroot packaging & external trees
-- GPIO & basic hardware interfacing
-- Embedded web interfaces
+- GPIO & basic hardware interfacing (Simulating sensor)
 
 ## New Content
 
 - Using Raspberry Pi 5 GPIO/I2C interfaces for real sensors
-- Building a minimal web dashboard
 - Auto-control logic (state machines + sensor-driven behavior)
 - Device-tree configuration for external sensors (if needed)
 
@@ -132,7 +134,6 @@ Secondary Public Repository (link TBD)
 - Userspace application code
 - sensor daemon
 - enhanced aesdsocket server
-- web UI (HTML/CGI)
 - GitHub Projects board for team planning
 
 ## Team project members:
@@ -142,7 +143,6 @@ Solo Project: Andrea Fuggetta responsible for all components:
 - Kernel module
 - Sensor daemon
 - TCP server
-- Web UI
 - Integration & testing
 
 ## Schedule Page
