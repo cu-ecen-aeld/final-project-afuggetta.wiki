@@ -27,7 +27,7 @@ Team Members
  <tr>
    <td>Sprint 3</td>
    <td>Day 8–10</td>
-   <td>Web UI, auto-control logic, testing, documentation, polish</td>
+   <td>control logic, testing, documentation, polish</td>
  </tr>
 </table>
 
