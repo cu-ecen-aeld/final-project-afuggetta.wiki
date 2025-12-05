@@ -145,6 +145,16 @@ Solo Project: Andrea Fuggetta responsible for all components:
 - TCP server
 - Integration & testing
 
+## Future Work
+
+Although the current implementation meets the functional goals of the project, there are several clear extensions that could enhance usability, realism, and robustness in future iterations.
+
+1. Replace Simulated Presence with a Real Sensor (e.g., HC-SR04): right now, sensor_daemon generates a simulated presence signal by toggling 0/1. A natural next step would be to connect a real sensor to the Raspberry Pi 5 and use it as the presence source, for example the HC-SR04 ultrasonic distance sensor.
+2. Add a Web UI Dashboard: currently, all interaction is done through a raw TCP client (e.g., nc). A future enhancement would be to provide a user-friendly web dashboard running on the Pi with a small HTTP server (e.g., lighttpd, nginx, or a custom HTTP daemon)
+3. Time Synchronization and Real Timestamps: right now, timestamps may default to 1970-01-01 if the Pi does not have a real-time clock or network time configured. 
+4. Persistent Storage of Sensor Logs: currently, log data is stored in memory through the envchar kernel module and is not persisted across reboots.
+5. Authentication and Access Control: the current system allows unauthenticated TCP connections to control modes and outputs. Future work could add simple pre-shared key or password protocol.
+
 ## Schedule Page
 
 - Go to the [Schedule page](https://github.com/cu-ecen-aeld/final-project-afuggetta/wiki/Project-Schedule)
