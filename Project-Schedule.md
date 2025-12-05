@@ -256,7 +256,7 @@ DoD
 - Robust against partial reads, trailing whitespace, and extraneous characters.
 - Documented in wiki under Sprint 3 – Command Parsing Model.
 
-### Implement aesdsocket command parser [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/16)
+### Implement aesdsocket command parser [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/16) [COMPLETE]
 DoD
 - Correct file reading logic from /dev/envchar.
 - Supports arbitrary N (up to available records).
@@ -264,7 +264,7 @@ DoD
 - Thread-safe: multiple clients can issue GET commands concurrently.
 - Passed manual tests with real sensor_daemon output.
 
-### Implement MODE commands (GET MODE, SET MODE AUTO, SET MODE MANUAL) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/17)
+### Implement MODE commands (GET MODE, SET MODE AUTO, SET MODE MANUAL) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/17) [COMPLETE]
 DoD
 - Shared global state struct created.
 - pthread_mutex_t used for synchronization.
@@ -272,7 +272,7 @@ DoD
 - Invalid transitions correctly rejected.
 - Added documentation for mode behavior.
 
-### Implement MANUAL output controls (SET OUTPUT ON/OFF) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/18)
+### Implement MANUAL output controls (SET OUTPUT ON/OFF) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/18) [COMPLETE]
 DoD
 - Output state (ON|OFF) stored in shared server state.
 - Protected by mutex.
@@ -280,21 +280,21 @@ DoD
 - Appropriate error returned otherwise.
 - Documented in wiki.
 
-### Implement threading model (one thread per client) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/19)
+### Implement threading model (one thread per client) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/19) [COMPLETE]
 DoD
 - Working multi-threaded server.
 - No memory leaks (tested with Valgrind on x86).
 - Clean termination on signal.
 - Multiple simultaneous clients behave correctly.
 
-### Add connection logging [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/20)
+### Add connection logging [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/20) [COMPLETE]
 DoD
 - Logging prints to stdout or syslog.
 - Includes client IPv4/IPv6 address.
 - Appears once per connect/disconnect.
 - No duplicate entries.
 
-### Create Buildroot package for aesdsocket [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/21)
+### Create Buildroot package for aesdsocket [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/21) [COMPLETE]
 DoD
 - package/aesdsocket/aesdsocket.c added.
 - aesdsocket.mk created with proper build/install rules.
@@ -302,7 +302,7 @@ DoD
 - Package selectable under Buildroot menu.
 - Builds into rootfs under /usr/bin/aesdsocket.
 
-### Integrate aesdsocket into init system (autostart) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/22)
+### Integrate aesdsocket into init system (autostart) [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/22) [COMPLETE]
 DoD
 - Script added to overlay: /etc/init.d/S50aesdsocket.
 - Starts aesdsocket in background mode.
@@ -310,13 +310,13 @@ DoD
 - Verified via reboot test.
 - Server accessible on port 9000 automatically.
 
-### Perform full end-to-end system validation [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/23)
+### Perform full end-to-end system validation [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/23) [COMPLETE]
 DoD
 - All tests recorded in wiki.
 - Sample client session included.
 - Any discovered bugs fixed or documented.
 
-### Update Sprint 3 documentation & wiki [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/24)
+### Update Sprint 3 documentation & wiki [LINK](https://github.com/afuggetta/final-project-assignment-afuggetta/issues/24) [COMPLETE]
 DoD
 - Updated architecture diagram:
 - sensor_daemon → /dev/envchar → aesdsocket → TCP client
@@ -325,3 +325,13 @@ DoD
 - Add example client interactions
 - Update build instructions
 - Add Sprint 3 summary
+
+### Updates after Sprint 2 completed
+
+Sprint 3 focused on implementing the full network-facing functionality of the project using the aesdsocket TCP server. This sprint completed the protocol layer, multi-threaded server behavior, shared state management, and integration with the previously developed kernel module (envchar) and sensor daemon (sensor_daemon). The system is now capable of serving real-time environment records and controlling device mode/output over a network interface.
+The sensor remained simulated as it would require some voltage adjustment and I didn't have the time to purchase what I needed. I will show the sensor during the demo video.
+
+Below a screenshot of the commands running and their response.
+<img width="1196" height="552" alt="image" src="https://github.com/user-attachments/assets/7959486a-5080-4c32-8287-c399761c7662" />
+
+<img width="1185" height="1584" alt="image" src="https://github.com/user-attachments/assets/3f5cbe5c-1e5d-47d7-b95a-d140c1c8b944" />
